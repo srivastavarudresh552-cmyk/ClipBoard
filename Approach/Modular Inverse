@@ -1,0 +1,7 @@
+        ll inv(ll x){
+            return modPow(x,M-2);
+        }
+
+        ll divide(ll a, ll b){
+            return mul(a,inv(b));
+        }
