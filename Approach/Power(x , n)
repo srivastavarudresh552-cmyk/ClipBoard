@@ -1,0 +1,8 @@
+ll pow(ll x , int n){
+    if(n == 1) return x;
+
+    if(n % 2 != 0) {
+        x*pow(x , n--);
+    }
+    pow(x*x , n/2);
+}
