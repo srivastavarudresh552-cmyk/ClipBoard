@@ -1,0 +1,34 @@
+#include <bits/stdc++.h>
+using namespace std;
+void display(vector<int> res)
+{
+    cout << "{";
+    for (int i = 0; i < res.size(); i++)
+    {
+        cout << res[i];
+    }
+    cout << "}" << endl;
+}
+void subsequence(int ind, vector<int> arr,vector<int> &res)
+{
+    if (ind >= arr.size())
+    {
+        display(res);
+        return;
+    }
+    res.push_back(arr[ind]);
+    subsequence(ind + 1, arr, res);
+    res.pop_back();
+    subsequence(ind + 1, arr, res);
+}
+int main()
+{
+    int n;
+    cin >> n;
+    vector<int> arr(n, 0);
+    for (int i = 0; i < n; i++)
+        cin >> arr[i];
+    vector<int> res;
+
+    subsequence(0, arr, res);
+}
